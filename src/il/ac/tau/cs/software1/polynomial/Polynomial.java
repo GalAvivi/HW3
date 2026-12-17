@@ -82,7 +82,15 @@ public class Polynomial {
 	 */
 	public Polynomial adds(Polynomial polynomial) {
 		// TODO (Question 3): implement
-		return null;
+
+		double [] newPol = new double[Math.max(pol.length, polynomial.pol.length)] ;
+
+		for(int i = 0 ; i < pol.length ; i++)
+			newPol[i] = pol[i];
+		for(int i = 0 ; i < polynomial.pol.length ; i++)
+			newPol[i] += polynomial.pol[i];
+		Polynomial newPol1 = new Polynomial(newPol);
+		return newPol1;
 	}
 
 	/*
