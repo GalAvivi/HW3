@@ -121,9 +121,10 @@ public class Polynomial {
 		if(x==0)
 			return pol[0];
 
-		for(int i = 0 ; i < pol.length ; i++)
-			val += pol[i]*Math.pow(x, i);
-
+		for(int i = 0 ; i < pol.length ; i++){
+			if(pol[i] != 0 )
+				val += pol[i]*Math.pow(x, i);
+		}
 		return val;
 
 
@@ -138,7 +139,6 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
 		
 		if(pol.length==1)
 			return new Polynomial(new double[1]);
@@ -159,7 +159,13 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
+
+		Polynomial firstDeriv = this.getFirstDerivation();
+		Polynomial secondDeriv = firstDeriv.getFirstDerivation();
+
+		if(firstDeriv.computePolynomial(x) == 0 && secondDeriv.computePolynomial(x) != 0)
+			return true;
+
 		return false;
 	}
 }
