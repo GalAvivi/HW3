@@ -116,20 +116,15 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
 
 		double val = 0;
+		if(x==0)
+			return pol[0];
 
+		for(int i = 0 ; i < pol.length ; i++)
+			val += pol[i]*Math.pow(x, i);
 
-
-
-
-
-		return 0.0;
-
-
-
-
+		return val;
 
 
 
@@ -144,7 +139,18 @@ public class Polynomial {
 	 */
 	public Polynomial getFirstDerivation() {
 		// TODO (Question 5): implement
-		return null;
+		
+		if(pol.length==1)
+			return new Polynomial(new double[1]);
+
+		double [] newPol = new double[pol.length-1];
+
+
+		for(int i = 1 ; i<pol.length; i++){
+			newPol[i-1] = pol[i]*i;
+		}
+
+		return new Polynomial(newPol);
 	}
 
 	/*
