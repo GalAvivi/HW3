@@ -81,7 +81,6 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
 
 		double [] newPol = new double[Math.max(pol.length, polynomial.pol.length)] ;
 
@@ -93,14 +92,24 @@ public class Polynomial {
 		return newPol1;
 	}
 
+
+
+
+
 	/*
 	 * Multiplies this polynomial by the number a, and returns the result as a new polynomial.
 	 *
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double [] newPol = new double[pol.length];
+
+		for(int i = 0; i< pol.length ; i++)
+			newPol[i] = pol[i]*a;
+
+		Polynomial newpol1 = new Polynomial(newPol);
+		return newpol1;
+
 	}
 
 	/*
