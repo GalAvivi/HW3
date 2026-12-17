@@ -62,7 +62,17 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+
+		if(n<pol.length)
+			pol[n]=c;
+		else {
+			double [] newPol = new double[n+1];
+			newPol[n]=c;
+			for(int i = 0 ; i<pol.length ; i++)
+				newPol[i] = pol[i];
+			pol = newPol;
+		}
+
 	}
 
 	/*
