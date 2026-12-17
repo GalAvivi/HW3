@@ -117,7 +117,22 @@ public class Polynomial {
 	 */
 	public double computePolynomial(double x) {
 		// TODO (Question 4): implement
+
+		double val = 0;
+
+
+
+
+
+
 		return 0.0;
+
+
+
+
+
+
+
 	}
 
 	/*
